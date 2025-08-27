@@ -1,0 +1,20 @@
+{
+  "plaintiff": {
+    "definition": "A person who brings a case against another in a court of law.",
+    "domain": "legal"
+  },
+  "defendant": {
+    "definition": "An individual or entity sued or accused in a court of law.",
+    "domain": "legal"
+  },
+  "contract": {
+    "definition": "A legally binding agreement between parties.",
+    "domain": "legal"
+  },
+  "damages": {
+    "definition": "Monetary compensation for loss or injury.",
+    "domain": "legal"
+  }
+}
+
+

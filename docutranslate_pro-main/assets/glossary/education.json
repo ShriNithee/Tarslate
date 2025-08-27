@@ -1,0 +1,20 @@
+{
+  "curriculum": {
+    "definition": "The subjects comprising a course of study.",
+    "domain": "education"
+  },
+  "assessment": {
+    "definition": "Evaluation of a student's learning and performance.",
+    "domain": "education"
+  },
+  "syllabus": {
+    "definition": "An outline of the topics covered in a course.",
+    "domain": "education"
+  },
+  "pedagogy": {
+    "definition": "The method and practice of teaching.",
+    "domain": "education"
+  }
+}
+
+

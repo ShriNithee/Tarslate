@@ -1,0 +1,20 @@
+{
+  "diagnosis": {
+    "definition": "Identification of a disease or condition.",
+    "domain": "medical"
+  },
+  "prescription": {
+    "definition": "A written order for medicine or treatment.",
+    "domain": "medical"
+  },
+  "symptom": {
+    "definition": "A physical or mental feature indicating a condition.",
+    "domain": "medical"
+  },
+  "treatment": {
+    "definition": "Medical care to cure or manage a disease.",
+    "domain": "medical"
+  }
+}
+
+
