@@ -1,4 +1,5 @@
 import 'dart:io' if (dart.library.io) 'dart:io';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -147,30 +148,32 @@ class _TextToSpeechFabState extends State<TextToSpeechFab>
 
   Future<void> _synthesizeWithSapiToWav(String wavPath, String text, String locale, double speed) async {
     // Prepare Base64 text to avoid escaping issues in PowerShell
-    final base64 = base64Encode(utf8.encode(text));
+    final base64Text = base64Encode(utf8.encode(text));
+    final rate = ((speed - 1.0) * 2).toStringAsFixed(0);
+    
     final script = '''
-$textBytes = [System.Convert]::FromBase64String("${base64}")
-$text = [System.Text.Encoding]::UTF8.GetString($textBytes)
-$voiceLocale = "${locale}"
-$rate = ${((speed - 1.0) * 2).toStringAsFixed(0)}
+\$textBytes = [System.Convert]::FromBase64String("$base64Text")
+\$text = [System.Text.Encoding]::UTF8.GetString(\$textBytes)
+\$voiceLocale = "$locale"
+\$rate = $rate
 
-$spk = New-Object -ComObject SAPI.SpVoice
-$stream = New-Object -ComObject SAPI.SpFileStream
-$format = New-Object -ComObject SAPI.SpAudioFormat
-$format.Type = 22 # 22 = SAFT22kHz16BitMono (compact, intelligible)
-$stream.Format = $format
-$stream.Open("${wavPath}", 3, $false)
-$spk.AudioOutputStream = $stream
+\$spk = New-Object -ComObject SAPI.SpVoice
+\$stream = New-Object -ComObject SAPI.SpFileStream
+\$format = New-Object -ComObject SAPI.SpAudioFormat
+\$format.Type = 22 # 22 = SAFT22kHz16BitMono (compact, intelligible)
+\$stream.Format = \$format
+\$stream.Open("$wavPath", 3, \$false)
+\$spk.AudioOutputStream = \$stream
 
 # Select a voice by locale if available
-$voices = $spk.GetVoices()
-foreach ($v in $voices) {
-  if ($v.GetDescription().ToLower().Contains($voiceLocale.Split('-')[0])) { $spk.Voice = $v; break }
+\$voices = \$spk.GetVoices()
+foreach (\$v in \$voices) {
+  if (\$v.GetDescription().ToLower().Contains(\$voiceLocale.Split('-')[0])) { \$spk.Voice = \$v; break }
 }
 
-$spk.Rate = $rate
-$spk.Speak($text)
-$stream.Close()
+\$spk.Rate = \$rate
+\$spk.Speak(\$text)
+\$stream.Close()
 ''';
     final tempDir = await getTemporaryDirectory();
     final ps1 = File('${tempDir.path}/tts_${DateTime.now().millisecondsSinceEpoch}.ps1');

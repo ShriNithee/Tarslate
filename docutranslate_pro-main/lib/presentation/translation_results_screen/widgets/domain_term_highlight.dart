@@ -63,35 +63,23 @@ class DomainTermHighlight extends StatelessWidget {
           ));
         }
 
-        // Add the highlighted term with underline, and desktop hover tooltip via WidgetSpan
+        // Add the highlighted term with underline
         final String termText = text.substring(foundIndex, foundIndex + foundTerm.length);
-        spans.add(WidgetSpan(
-          alignment: PlaceholderAlignment.baseline,
-          baseline: TextBaseline.alphabetic,
-          child: MouseRegion(
-            cursor: SystemMouseCursors.click,
-            child: Tooltip(
-              message: '${termText} • ${termData['domain'].toString().toUpperCase()}\n${termData['definition']}',
-              waitDuration: const Duration(milliseconds: 400),
-              child: GestureDetector(
-                onTap: () => onTermTap(
-                  foundTerm!,
-                  termData!['definition'],
-                  termData['domain'],
-                ),
-                child: Text(
-                  termText,
-                  style: AppTheme.lightTheme.textTheme.bodyLarge?.copyWith(
-                    height: 1.6,
-                    color: _getDomainColor(termData['domain']),
-                    fontWeight: FontWeight.w600,
-                    decoration: TextDecoration.underline,
-                    decorationColor: _getDomainColor(termData['domain']),
-                  ),
-                ),
-              ),
-            ),
+        spans.add(TextSpan(
+          text: termText,
+          style: AppTheme.lightTheme.textTheme.bodyLarge?.copyWith(
+            height: 1.6,
+            color: _getDomainColor(termData['domain']),
+            fontWeight: FontWeight.w600,
+            decoration: TextDecoration.underline,
+            decorationColor: _getDomainColor(termData['domain']),
           ),
+          recognizer: TapGestureRecognizer()
+            ..onTap = () => onTermTap(
+              foundTerm!,
+              termData!['definition'],
+              termData['domain'],
+            ),
         ));
 
         currentIndex = foundIndex + foundTerm.length;
